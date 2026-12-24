@@ -17,7 +17,7 @@ names = {"having_IPhaving_IP_Address": "Having IP Address", "URLURL_Length": "UR
 
 st.title("Phishing Website Detection")
 
-url = st.text_input("Website URL likhein", placeholder="google.com")
+url = st.text_input("Enter Website URL", placeholder="google.com")
 ip_index = 0
 
 if url:
@@ -32,14 +32,14 @@ if url:
         for address in addresses:
             st.code(address)
     except (OSError, ValueError):
-        st.warning("IP address nahi mila. URL aur internet check karein.")
+        st.warning("IP address not found. Please check the URL and your internet connection.")
     try:
         ipaddress.ip_address(host)
         ip_index = 1
     except ValueError:
         ip_index = 0
 
-st.write("Website ke features select karein aur Check button dabayein.")
+st.write("Select the website features and click the Check Website button.")
 
 columns = st.columns(3)
 values = {}
